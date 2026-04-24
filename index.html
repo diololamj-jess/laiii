@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Lyca 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffcce0 2px, transparent 2px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 400px;
+            margin: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 143, 171, 0.4);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #ff6f91;
+            font-size: 28px;
+            margin-bottom: 20px;
+            animation: heartBeat 1.2s ease-in-out;
+        }
+
+        h3 {
+            color: #ff6f91;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            margin-top: 12px;
+            margin-right: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff8fab, #ff6f91);
+            color: white;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 111, 145, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 111, 145, 0.4);
+        }
+
+        .btn-alt {
+            background: linear-gradient(135deg, #ffc2d1, #ffb3c6);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            border: 2px solid rgba(255, 143, 171, 0.2);
+        }
+
+        img {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(255, 111, 145, 0.3);
+        }
+
+        .fade {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .music-btn {
+            padding: 10px 16px;
+            border: 2px solid #ff8fab;
+            border-radius: 20px;
+            background: white;
+            color: #ff8fab;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .music-btn.active {
+            background: #ff8fab;
+            color: white;
+        }
+
+        .music-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .now-playing {
+            font-size: 12px;
+            color: #ff6f91;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .heart-float {
+            position: fixed;
+            font-size: 30px;
+            animation: heartFloat 3s ease-in forwards;
+            pointer-events: none;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(50px) scale(0.5);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                max-width: 90%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <div class="card">
+        <!-- PAGE 1 -->
+        <div id="page1" class="fade">
+            <h2>I have a surprise for you 💖</h2>
+            <button class="btn" onclick="nextPage(1)">Yes 💕</button>
+            <button id="noBtn" class="btn btn-alt">No 🙅‍♀️</button>
+        </div>
+
+        <!-- PAGE 2 (PINATUBO WITH IMAGE) -->
+        <div id="page2" class="hidden">
+            <h3>My gift for you 🎁</h3>
+            <img src="https://ibb.co/6zDcC0X">
+
+            <div class="box">
+                I know that you want to go here hehehe muahhh naaalala ko yung sinabi mo about here like you want to go there…<br><br>
+                So I want to take you to Mt. Pinatubo🌄.
+                <br><br>
+                It may not be today, but I promise we'll go there together. Hindi yan mapapakong promise i already Booked Day tour,
+                since April nakabook na hehehe muahhh.
+                <br><br>
+                This is my graduation gift for you. 💖
+            </div>
+            <button class="btn" onclick="nextPage(2)">Next ➡️</button>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="hidden">
+            <div class="box">
+                To my love (Lyca)💖<br><br>
+
+                Happy Clinical/Graduation to us, my favorite nurse!. Thank you, my love, for making even the most exhausting shifts
+                feel lighter. From 3rd-year duties to walking across the stage today, I'm so glad, baby, we did this together. Cheers
+                to more adventure and successful shifts ahead, my love. Communication, understanding, mutual support, gayuma (hahaha
+                EME), and love—that's the reason why we're here today, secret na ung iba. We did it. Through every struggle, we
+                stayed. We chose each other, we communicated, and we kept going. I'm so proud of you for becoming a nurse. This is
+                just the beginning of your dreams, and I'll always be here for you, always, my future one. Muahhh, my one and only.
+                Iloveyou my love literal na stranger to lovers e ang unexpected ng lahat hehehe muahhh buti naging crush mo ako ur so
+                beautiful pa naman and nasasayo na lahat💖 hindi ko na papahabain mahal hehehe muahhh sana mabitin ka dito hahahaha
+                eme sana nagustuhan mo gawa ko.
+                I'm so proud of you, my Nurse. 🩺✨
+                <br><br>
+                Thank you for staying, for loving me, and for choosing me.
+                I'll always choose you too.
+                <br><br>
+                Iloveyousomuch 💖
+            </div>
+            <button class="btn" onclick="nextPage(3)">Next ➡️</button>
+        </div>
+
+        <!-- PAGE 4 (OUR FAVORITE PICTURE & MUSIC) -->
+        <div id="page4" class="hidden">
+            <h3>Our First Graduation Pic 💕</h3>
+            <img src="https://ibb.co/SXVHCp2p" alt="Our special moment">
+
+            <div class="music-controls">
+                <button class="music-btn active" onclick="playMusic('love')">🎵 Love</button>
+                <button class="music-btn" onclick="playMusic('pahintulot')">🎵 Pahintulot</button>
+                <button class="music-btn" onclick="stopMusic()">⏹️ Stop</button>
+            </div>
+            <div class="now-playing" id="nowPlaying">Now playing: Love by Wave to Earth 🎶</div>
+        </div>
+    </div>
+
+    <audio id="bgMusic"></audio>
+    <audio id="pageMusic"></audio>
+
+    <script>
+        // Confetti creation
+        function createConfetti() {
+            for (let i = 0; i < 80; i++) {
+                let conf = document.createElement("div");
+                conf.classList.add("confetti");
+                conf.style.left = Math.random() * 100 + "vw";
+                conf.style.backgroundColor = ["#ff8fab", "#ffc2d1", "#ffb3c6", "#ffd6e0"][Math.floor(Math.random() * 4)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(conf);
+
+                setTimeout(() => conf.remove(), 4000);
+            }
+        }
+
+        // Hearts animation
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart-float");
+            heart.textContent = "💖";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = window.innerHeight + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        // Page navigation
+        function nextPage(page) {
+            document.getElementById('page' + page).classList.add('hidden');
+            let next = document.getElementById('page' + (page + 1));
+            next.classList.remove('hidden');
+            next.classList.add('fade');
+
+            if (page === 1) {
+                createConfetti();
+                playMusic('love');
+            }
+
+            if (page === 3) {
+                // Create hearts on final page
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => createHeart(), i * 200);
+                }
+            }
+        }
+
+        // Music control
+        const musicUrls = {
+            love: 'https://youtu.be/_l4oZeihAdk?si=qrBDvmxJ1fvQxgow', // Love by Wave to Earth
+            pahintulot: 'https://youtu.be/5GbNeTQWcmo?si=2qVKYQG889Jvs-hN' // Pahintulot by Fitterkarma
+        };
+
+        function playMusic(songType) {
+            const audio = document.getElementById('pageMusic');
+            const buttons = document.querySelectorAll('.music-btn');
+            const nowPlaying = document.getElementById('nowPlaying');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            audio.src = musicUrls[songType];
+            audio.play();
+
+            const labels = {
+                love: '🎶 Love by Wave to Earth',
+                pahintulot: '🎶 Pahintulot by Fitterkarma'
+            };
+
+            nowPlaying.textContent = 'Now playing: ' + labels[songType];
+        }
+
+        function stopMusic() {
+            const audio = document.getElementById('pageMusic');
+            audio.pause();
+            document.getElementById('nowPlaying').textContent = '⏸️ Music stopped';
+
+            const buttons = document.querySelectorAll('.music-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+        }
+
+        // Runaway NO button
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("click", moveNoButton);
+        noBtn.addEventListener("touchstart", moveNoButton);
+
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+    </script>
+
+</body>
+
+</html>
